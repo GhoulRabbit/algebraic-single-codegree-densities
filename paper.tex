@@ -1,0 +1,914 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Prescribed algebraic codegree densities of single hypergraphs},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\co}{\delta_{\mathrm{co}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Prescribed algebraic codegree densities\\of single hypergraphs\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 29 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+For every \(k\ge4\), every real algebraic number in \([0,1)\)
+is the codegree Turán density of a single finite \(k\)-uniform
+hypergraph. This extends rational realization in these uniformities
+to prescribed algebraic values. If \(x,y>0\) are the codegree
+densities of arbitrary finite families of \(r\)-graphs and
+\(t\)-graphs, respectively, with \(r,t\ge4\), then
+\(xy/(x+y)\) is the density of one \((r+t-2)\)-graph.
+The transfer extends to inputs of uniformity three under a
+condition on completing missing edges on the opposite side. In the proof, forbidding a single
+intersection size makes the components of certain graph links
+monochromatic. Paths in these components transmit a coloring from one factor of a categorical
+product to a bounded obstruction, even when the excess in codegree
+is arbitrarily small. An iterated three-cycle supplies completions
+for missing triples at small densities in uniformity four.
+We extend the construction to larger inputs by adjoining
+independent sets.
+
+\section{The single-forbidden spectrum}
+
+A \(k\)-graph is a finite set of vertices together with a collection
+of \(k\)-element edges. A \emph{root} is a \((k-1)\)-set, and a
+neighbor of a root completes it to an edge. Write \(\co(H)\) for the
+minimum number of neighbors of a root of \(H\). For a finite nonempty
+family \(\F\) of \(k\)-graphs, each with at least one edge, put
+\[
+ \gamma(\F)=\lim_{n\to\infty}\frac1n
+ \max\{\co(H): |V(H)|=n,\ H\text{ contains no member of }\F\}.
+\]
+Containment is as a subgraph. The limit exists by Mubayi and
+Zhao~\cite[Proposition 1.2]{MZ}. Write \(\gamma(F)=\gamma(\{F\})\)
+and let \(\Gamma_k\) be the set of all such single-graph values.
+
+\begin{theorem}\label{thm:main}
+Let \(k\ge4\) and let \(\alpha\in[0,1)\) be real algebraic.
+There is a finite \(k\)-graph \(P\) with \(\gamma(P)=\alpha\).
+\end{theorem}
+
+Gao, Pikhurko, Rong and Sun~\cite[Theorem 1.1 and Conjecture
+1.2]{GPRS} realized every rational value by a finite family and
+asked for a single forbidden graph in each uniformity \(k\ge3\).
+The rational case of Theorem~\ref{thm:main} was proved
+in~\cite{Four,High}. For a single graph, Xiao and
+Yang~\cite[Theorem 1.1]{Fields} realized generators of each real
+number field arbitrarily close to one. They also proved denseness
+of \(\Gamma_k\) when \(k\ge5\)~\cite[Theorem 1.1]{Dense}.
+For example, Theorem~\ref{thm:main} prescribes the particular
+value \(\sqrt{2}/10\) already in uniformity four. The
+three-uniform case is left open.
+
+Allowing a finite family gives all real algebraic values in
+every uniformity \(k\ge3\)~\cite[Proposition 8.1]{Family}.
+A family can have density strictly below that of every one of
+its members~\cite[Theorem 1.3]{GPRS}. Li and Liu~\cite[Theorem
+1.2]{LL} obtain a single graph from a finite family of density
+\(a\) at the transformed value \(1-(q+(1-a)^{-1})^{-1}\)
+for sufficiently large integers \(q\) depending on the family
+and the uniformity. The transformed values for \(q\ge1\) are at
+least one half.
+
+Our main transfer combines two families, even when neither
+input density is known to have a single forbidden graph.
+Let \(\Gamma_r^{\mathrm{fin}}\) denote the codegree densities
+of finite nonempty families of \(r\)-graphs with at least one
+edge in each member.
+
+\begin{theorem}\label{thm:unconditional}
+Suppose \(r,t\ge4\). For any \(x\in\Gamma_r^{\mathrm{fin}}\)
+and \(y\in\Gamma_t^{\mathrm{fin}}\) with \(x,y>0\),
+\[
+                     (1/x+1/y)^{-1}\in\Gamma_{r+t-2}.
+\]
+Moreover, for \(r\ge3\), \(x\in\Gamma_r^{\mathrm{fin}}\)
+and \(k\ge r+2\), one has
+\[
+                       \frac{x}{1+x}\in\Gamma_k .
+\]
+\end{theorem}
+
+The proof will also handle \(r=3\) or \(t=3\) when suitable
+completions exist on the opposite side. In the second assertion we can therefore
+start with any finite family of triples and increase the
+uniformity by just two. The forbidden graph will be a
+product of bounded obstructions to a partition.
+
+\subsection{The two shadows and the exact threshold}
+
+The starting point is the reciprocal addition of Xiao and
+Yang~\cite[Lemma 3.2]{Dense}. Their five-uniform construction
+uses two shadows on opposite sides of a partition. We work with
+shadows of orders \(r,t\) in uniformity \(r+t-2\), including
+two triple systems in uniformity four. We obtain a transfer at
+the exact value, with finite families as inputs. The new issue
+is already visible when \(x=y\). Take two equal classes \(A,B\)
+and allow an edge with three vertices in one class and one in
+the other if the triple belongs to a prescribed system of
+codegree ratio \(x\). Exclude edges with two vertices on each
+side. A root with two vertices in \(A\) and one in \(B\) has
+minimum completion rate \(x/2\), as desired. But a triple
+missing from the system on \(A\) has no completion at all
+until we add edges inside \(A\).
+
+Two requirements on these internal edges pull in opposite
+directions. Every missing triple needs many neighbors. Yet
+the entire product of the large samples used in the upper bound
+must never fit inside one class. For small \(x\) we use a tournament
+on a partition of the triple system. Every color must have a
+successor in a large product, while three colors on a directed
+triangle admit no completion. This will force both \(A\) and \(B\)
+to occur in the product.
+
+There remains a quantifier issue. If we sample at a rate strictly
+above the proposed threshold \(g\), the sample size can grow without
+bound as the excess tends to zero. Each choice of sample size could
+give a different forbidden graph. Instead we fix a base of rate
+below \(g\). In uniformity four, for
+a pair \(a\in A,b\in B\), the graph of pairs
+\(uv\) with \(abuv\) an edge has no edge across the partition.
+Its minimum degree in the host is linear. Consequently a bounded
+number of short paths suffice to determine the sides of all vertices
+of a forbidden configuration once the base colors are known.
+The paths also work in a product because the other coordinates can
+follow a walk of any prescribed length from any starting vertex.
+This last fact lets us use a different obstruction in every factor.
+
+\section{A transfer from two finite families}\label{sec:transfer}
+
+The categorical product \(\prod_i H_i\) of a finite nonempty list
+of \(k\)-graphs has vertex set \(\prod_i V(H_i)\). A \(k\)-set is
+an edge if it projects to an edge in every factor. A list of vertices
+is \emph{compatible} if its entries are distinct in every coordinate.
+In particular the neighborhood of a compatible root is the product
+of its projected neighborhoods. We use classes closed under taking
+subgraphs and isomorphism, called monotone classes.
+
+For \(s>0\), say that a monotone class \(\V\) of \(k\)-graphs
+\emph{excludes products at \(s\)} if, for some \(m_0\), no product
+of \(k\)-graphs \(H_i\) with
+\[
+             |V(H_i)|\ge m_0,\qquad \co(H_i)\ge s|V(H_i)|
+\]
+belongs to \(\V\). The order bound is uniform in the number of
+factors. In particular, if \(s'>s\), the same exclusion at \(s'\)
+holds after deleting any fixed number of vertices per factor,
+provided the original factors are sufficiently large.
+
+For use in this section set \(\gamma(\varnothing)=1\), since
+a vacuous restriction allows the complete graph. Let \(\F\)
+be a finite family of \(r\)-graphs with
+\(\gamma(\F)=x\in(0,1]\). We require an \(r\)-graph \(U\)
+and an \((r+1)\)-graph \(V\) on the same \(m\) vertices, for all
+sufficiently large \(m\), with
+\begin{equation}\label{eq:input}
+\begin{gathered}
+ U\text{ is }\F\text{-free},\quad \co(U)\ge (x-o(1))m,\quad V\in\V,\\
+ |N_V(T)|\ge(x-o(1))m\qquad
+             \text{for every }r\text{-set }T\notin E(U).
+\end{gathered}
+\end{equation}
+All errors are uniform over the specified roots. We call \(V\)
+a completion of the missing edges at rate \(x\). Only the
+second graph is subject to product exclusion. For the empty
+family the complete \(r\)-graph and the edgeless
+\((r+1)\)-graph meet this condition at every \(s>0\), since
+no edges are missing.
+
+\begin{theorem}\label{thm:transfer}
+Let \(r,t\ge3\), \(k=r+t-2\), and let \(\F,\G\) be
+finite families of \(r\)-graphs and \(t\)-graphs, respectively.
+Assume that \(\F\ne\varnothing\). We allow \(\G=\varnothing\).
+Write \(x=\gamma(\F), y=\gamma(\G)\), both positive, and put
+\[
+                    g=(1/x+1/y)^{-1}.
+\]
+Suppose that for some \(s\in(0,g)\) the following conditions hold.
+\begin{enumerate}
+\item If \(t=3\), the family \(\F\) satisfies \eqref{eq:input}
+for a class \(\V_A\) excluding products at \(s\).
+\item If \(r=3\), the family \(\G\) satisfies \eqref{eq:input}
+for a class \(\V_B\) excluding products at \(s\).
+\end{enumerate}
+Then \(g\in\Gamma_k\).
+\end{theorem}
+
+\subsection{The lower bound and the two shadows}
+
+For a partition \(A,B\) of a \(k\)-graph let the weight of an
+edge be its number of vertices in \(B\). The shadow on \(A\)
+consists of the \(r\)-sets in \(A\) occurring in edges of weight
+\(t-2\). The shadow on \(B\) consists of the \(t\)-sets in \(B\)
+occurring in edges of weight \(t\). Call a partition admissible if
+\begin{enumerate}
+\item there is no edge of weight \(t-1\),
+\item the two shadows are respectively \(\F\)-free and \(\G\)-free.
+\end{enumerate}
+For each internal class \(\V_A,\V_B\) left unspecified by the
+theorem use the class of edgeless \(k\)-graphs, which excludes
+products at \(s\). Let \(\C\) be the monotone class of \(k\)-graphs
+with an admissible partition whose two induced graphs belong
+to \(\V_A,\V_B\), respectively.
+
+Take class proportions \(g/x,g/y\), rounding to integers.
+On \(A\) take a near-extremal \(\F\)-free \(r\)-graph \(U_A\)
+and an empty \(k\)-graph \(V_A\) if \(t\ge4\). If \(t=3\) take
+the pair \(U_A,V_A\) supplied by \eqref{eq:input}, using \(r=k-1\).
+Do the same on \(B\) with \(r,t\) and the families interchanged.
+Include the internal edges of \(V_A,V_B\). The crossing edges
+are given by the following table.
+\[
+\begin{array}{cl}
+\text{weight}&\text{condition for inclusion}\\\hline
+ t-2 & \text{the \(r\) vertices in \(A\) form an edge of \(U_A\)}\\
+ t-1 & \text{never included}\\
+ t   & \text{the \(t\) vertices in \(B\) form an edge of \(U_B\)}\\
+ \text{other} & \text{always included}
+\end{array}
+\]
+
+A root with \(t-2\) vertices in \(B\) extends in \(A\) at
+rate \(x-o(1)\) relative to \(A\). A root with \(t-1\) vertices
+in \(B\) extends in \(B\) at rate \(y-o(1)\) relative to \(B\).
+For a root with at most \(t-3\) vertices in \(B\) and at least
+one there, every unused vertex of \(A\) works. A root entirely
+in \(A\) extends to all of \(B\) when \(t\ge4\). When \(t=3\)
+it extends to all of \(B\) if it belongs to \(U_A\), and has
+the internal completions from \eqref{eq:input} otherwise.
+The remaining cases follow by exchanging the two sides, since
+\(k-(t-1)=r-1\). Thus \(\co\ge(g-o(1))n\) on \(n\) vertices
+in \(\C\).
+
+Conversely, fix \(\eps>0\). A sufficiently large \(n\)-vertex host
+\(H\) of minimum codegree at least \((g+\eps)n\) has no admissible
+partition with both classes of size at least \(k\). Indeed fix
+\(t-2\) vertices of \(B\) and vary an \((r-1)\)-set in \(A\).
+All neighbors must be in \(A\) by the excluded weight.
+Likewise, fixing \(r-2\) vertices in \(A\) and varying a
+\((t-1)\)-set in \(B\) forces all neighbors into \(B\).
+Thus both shadows have minimum codegree at least \((g+\eps)n\),
+and both classes have linear size. The shadow bounds would give
+\[
+       (g+\eps)n\le(x+o(1))|A|,\qquad
+       (g+\eps)n\le(y+o(1))|B|,
+\]
+contradicting \(|A|+|B|=n\). We shall apply this observation to
+the full host, without restrictions on its internal edges.
+
+\subsection{A coordinate determining the partition}
+
+We first analyze products of dense bases. The argument uses the
+swap method of Xiao and Yang~\cite[Lemma 3.2]{Dense}. A single
+excluded weight suffices for the swap argument. It leaves open
+the possibility of a coloring depending on parity in several
+factors, which we rule out using the first shadow.
+
+\begin{lemma}\label{lem:coordinate}
+Fix \(s<d<g\). For all large \(m\), consider a product of
+\(m\)-vertex \(k\)-graphs of minimum codegree at least \(dm\).
+Suppose it has a partition witnessing membership in \(\C\).
+After deleting at most \(k-1\) vertices from each factor, the color
+of every remaining tuple depends on a single coordinate, and
+each of the two colors occurs on at least \(k\) entries of that
+coordinate.
+\end{lemma}
+\begin{proof}
+Write the coloring \(f\) in \(\mathbb F_2\), with \(B\) of color
+one. A swap exchanges one coordinate of a compatible pair.
+Call it odd if it changes the sum of the two colors in
+\(\mathbb F_2\). After deleting any bounded number of vertices
+per factor both colors still occur, since a constant coloring
+would put the remaining product in one of \(\V_A,\V_B\).
+
+If an odd swap occurs, orient it so the pair weights are
+\(j,j+1\) with \(j=0\) or \(1\). Append \(k-3\) tuples of
+total weight \(t-2-j\), successively avoiding all entries already
+used. This is possible since \(0\le t-2-j\le k-3\) and both
+colors remain available. Complete the
+resulting compatible root coordinatewise. The same tuple completes
+the root after the swap, since the projections as sets are unchanged.
+The two edge weights are \(t-2+b,t-1+b\) for the bit \(b\) of
+the completion. One of these weights is \(t-1\), so no swap is odd.
+
+For one coordinate split the array into rows indexed by that
+coordinate and columns indexed by the remaining tuples. The sum
+on the four corners of every rectangle with distinct rows and
+compatible columns is zero in \(\mathbb F_2\). For arbitrary
+columns insert a third column avoiding both in every coordinate
+and add the two identities. Hence changing one coordinate changes
+the bit by an amount independent of all other coordinates.
+Changing coordinates successively from a reference tuple yields
+\[
+                   f(v)=c+\sum_i f_i(v_i)
+                            \quad\text{in }\mathbb F_2 .
+\]
+The same expression holds trivially with just one factor.
+
+In each factor remove any bit class of size below \(k\), deleting
+at most \(k-1\) entries. Absorb the constant coordinates into \(c\).
+For a varying coordinate \(i\) let \(S_i\subseteq\mathbb F_2^k\)
+be the set of ordered bit vectors on its remaining ordered edges.
+Any \(k-1\) prescribed bits can be realized at any \(k-1\)
+positions and extended to an ordered edge. Thus \(S_i\) meets
+every edge of the \(k\)-dimensional cube. It has size at least
+\(2^{k-1}\), and equality forces one parity class. Indeed the complement
+is independent, and an independent set of size \(2^{k-1}\) accounts for
+all cube edges by regularity. The two sets then give the unique
+bipartition of the connected cube.
+
+If two coordinates vary and one has more than \(2^{k-1}\) vectors,
+their sum is the entire cube, since each translate of one meets
+the other. Fixing ordered edges elsewhere and aligning in order
+would give an edge of weight \(t-1\). If at least two coordinates vary
+and all their sets have size \(2^{k-1}\), the output vectors form a
+parity class. The class containing weight \(t-1\) is forbidden.
+In the other class every compatible root with \(r\) vertices in
+\(A\) and \(t-3\) in \(B\) must extend to a vertex of \(B\):
+the output weight is \(t-2\), since \(t-3\) has forbidden parity.
+Choose a compatible list with \(t-3\) vertices in \(B\) and as
+many vertices in \(A\) as the order of a fixed member of \(\F\).
+We can do so by successively deleting entries, since a constant
+coloring is excluded after bounded deletions. Every \(r\)-subset
+of the list in \(A\) therefore belongs to the first shadow.
+This contradicts \(\F\)-freeness. There is thus exactly one varying coordinate.
+\end{proof}
+
+\subsection{A bounded obstruction for each base coloring}
+
+For a \((k-2)\)-set \(R\) in a \(k\)-graph \(H\), let
+\(L_R(H)\) be the graph on \(V(H)\setminus R\) with
+\(uv\) an edge if \(R\cup\{u,v\}\) is an edge of \(H\).
+If \(R\) contains exactly \(t-2\) vertices of \(B\) in a partition
+without an edge of weight \(t-1\), the endpoints of every edge of
+\(L_R(H)\) have the same color.
+This constraint on paths is the only information we need to
+transmit beyond a fixed sample.
+
+Fix \(d\) as in Lemma~\ref{lem:coordinate} and choose \(m\)
+sufficiently large in terms of \(g,d,s,\F,\G,\V_A,\V_B\).
+A \emph{base} is a set \(W\) of \(m\) vertices inducing minimum
+codegree at least \(dm\). Consider the following requirement on
+a \(k\)-graph \(E\) with a base \(W\).
+
+\begin{quote}
+For every \(W'\subseteq W\) with \(|W\setminus W'|\le k-1\), and
+every coloring of \(W'\) with at least \(k\) vertices of each
+color, there exist a \((k-2)\)-set \(R\subseteq W'\) with exactly \(t-2\)
+vertices in \(B\) and a set
+\(W'\subseteq X\subseteq V(E)\) such that
+\begin{enumerate}
+\item every vertex of \(X\setminus R\) is connected in
+\(L_R(E[X])\) to \(W'\setminus R\), allowing paths of
+length zero,
+\item the coloring of \(W'\) has no admissible extension to \(E[X]\).
+\end{enumerate}
+\end{quote}
+Call this requirement \((*)\). The internal conditions defining
+\(\C\) are absent from \((*)\).
+
+\begin{lemma}\label{lem:bounded}
+There is an \(M\) independent of \(\eps\) such that, for each
+\(\eps>0\), every sufficiently large \(n\)-vertex \(k\)-graph
+\(H\) with \(\co(H)\ge(g+\eps)n\) contains a graph \(E\) of
+order at most \(M\) with a base satisfying \((*)\).
+\end{lemma}
+\begin{proof}
+For every \((k-2)\)-set \(R\) the minimum degree of \(L_R(H)\) is
+at least \(gn\). Hence it has at most \(1/g\) components, each
+of diameter at most \(D=\lceil3/g\rceil\). In fact the open
+neighborhoods at positions \(0,3,6,\ldots\) on a shortest path
+are disjoint.
+
+Choose \(W\) uniformly among the \(m\)-sets. We may arrange
+simultaneously that \(W\) is a base and that for each \((k-2)\)-set \(R\subset W\)
+every component of \(L_R(H)\) contains at least \(k\) members
+of \(W\). To see the first assertion condition on any \(k-1\)
+sample positions and apply the hypergeometric lower-tail bound
+to the remaining \(m-k+1\) positions. For the second assertion condition on
+\(k-2\) positions and use the same bound for each component, whose
+size is at least \(gn\). The combined failure probability is at
+most \(O_{g,k}(m^{k-1})\exp(-\Omega_{g,d,k}(m))\). We fix \(m\) large
+enough that this is less than one.
+
+Given \(W'\) and its coloring as in \((*)\), choose such a set \(R\). Every component still meets \(W'\).
+If two vertices of \(W'\) of opposite colors lie in one component,
+adjoin to \(W'\) a shortest path between them. This gives \(X\)
+because all edges of the path must be monochromatic.
+
+Otherwise there is a unique componentwise constant extension to
+\(V(H)\setminus R\). Together with the given colors on \(R\)
+it fails admissibility by the two shadow bounds above. Retain a
+violating edge or a copy in a shadow of a member of its forbidden
+family. In the latter case retain also a completing set for
+each edge of the copy. These vertices number at most
+\[
+    L=\max\bigl(\{k\}\cup
+       \{|V(F)|+(k-3)|E(F)|:F\in\F\cup\G\}\bigr).
+\]
+For each retained vertex outside \(R\) take a shortest path
+in its component to \(W'\). Let \(X\) be the union of \(W'\),
+the retained vertices and these paths. Any admissible extension
+would agree on the retained vertices with the coloring just
+constructed, giving the same violation.
+
+Take the induced graph on \(W\) and all the resulting sets \(X\).
+There are at most \(3^m\) choices of the partially colored base,
+so \(M=m+3^m L(D+1)\) suffices.
+\end{proof}
+
+\subsection{Lifting the paths to a product}
+
+\begin{lemma}\label{lem:lift}
+No nonempty finite product of \(k\)-graphs with bases satisfying
+\((*)\) belongs to \(\C\).
+\end{lemma}
+\begin{proof}
+Suppose a partition of the product witnesses membership in \(\C\).
+Restrict to the product of the bases and apply
+Lemma~\ref{lem:coordinate}. Call the distinguished coordinate
+active and its factor \(E\). Write \(W'\) for the trimmed
+base in \(E\), and \(Z\) for the product of the other trimmed
+bases. Each row \(v\in W'\) has a common color on all
+\((v,z)\), \(z\in Z\). Apply \((*)\) to this coloring to
+obtain \(R,X\). For just one factor the given partition on
+\(X\) is already a contradiction, so we can assume that there
+are other factors.
+
+If \(uv\) is a link edge in \(L_R(E[X])\) and row \(u\)
+has constant color on \(Z\), row \(v\) has the same constant color.
+Indeed fix \emph{any} \(z\in Z\). Take an ordered edge through
+each coordinate of \(z\) inside the corresponding trimmed base.
+Such edges exist by the base codegree bound. Aligning them with
+\(R\cup\{u,v\}\), with \(z\) in position \(v\), gives a product edge whose
+first \(k-2\) positions have exactly \(t-2\) entries in \(B\). Its last two colors must agree.
+Induction along the paths gives a coloring of all of \(X\)
+constant on each row over \(Z\).
+
+This coloring is admissible on \(E[X]\). An edge of weight \(t-1\) would lift
+by aligning with arbitrary edges in the other trimmed bases.
+For a violation in a shadow, assign the vertices of the forbidden
+copy compatible transverse tuples from \(Z\), possible since
+\(m-(k-1)\ge L\). For each edge of the copy fix a witnessing
+edge of \(E[X]\). Its prescribed positions on the shadow side
+number either \(r\) or \(t\), both at most \(k-1\). In each other trimmed base
+extend the prescribed entries to an edge, first filling arbitrary
+distinct positions up to \(k-1\), then using the codegree bound.
+Align these edges with the witnessing edge in \(E[X]\).
+The positions on the other side can be filled separately for
+each shadow edge. The resulting copy in the product shadow contradicts
+admissibility there. This proves the assertion and contradicts
+\((*)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Take one representative of every isomorphism type of order at
+most \(M\) with a base satisfying \((*)\), and let \(P\) be their
+categorical product. The collection is finite and nonempty by
+Lemma~\ref{lem:bounded} applied to complete hosts. By
+Lemma~\ref{lem:lift} and monotonicity every member of \(\C\)
+is \(P\)-free. This gives \(\gamma(P)\ge g\).
+
+For the opposite bound fix \(0<\eps<1-g\). In an \(n\)-vertex
+host \(H\) of minimum codegree at least \((g+\eps)n\), choose
+a sample size \(N\) sufficiently large in terms of \(\eps\) for
+Lemma~\ref{lem:bounded} at \(\eps/2\). Increase \(N\) so that at
+least half the \(N\)-sets have minimum codegree at least
+\((g+\eps/2)N\) for all large \(n\), by the same conditioning
+and union bound as for the base.
+Each such set contains one of the
+factors. For some factor \(E\) of order \(v\) we have
+\(\Omega(n^v)\) labeled copies by double counting, as any single
+copy belongs to at most \(\binom{n-v}{N-v}\) samples.
+
+Use these copies as edges of a \(v\)-partite \(v\)-graph on
+\(v\) copies of the host vertex set. The complete multipartite
+subgraph theorem of Erdős~\cite{Erdos} gives a complete partite
+subgraph with \(|V(P)|\) vertices per class. Its classes use
+disjoint original vertices since each transversal is an injection.
+Thus \(H\) contains a blow-up of \(E\) which contains \(P\) by
+projection to its \(E\)-coordinate. Only \(N\) and the lower
+bound on the order of \(H\) have depended on the excess. This
+proves \(\gamma(P)\le g\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unconditional}]
+If \(r,t\ge4\), both completion requirements in
+Theorem~\ref{thm:transfer} are vacuous. For the second assertion
+a single edge gives zero. For \(x>0\), use a family \(\F\)
+realizing \(x\), let \(t=k+2-r\ge4\), and take
+\(\G=\varnothing\). If \(r=3\) the sole completion requirement
+is on this empty family. Substituting \(y=1\) proves the claim.
+\end{proof}
+
+\section{Completions of missing triples below one half}
+\label{sec:small}
+
+For an integer \(h\ge1\) let \(Q=3^h\). On the words of length
+\(h\) over \(\{0,1,2\}\), orient each pair by the first coordinate
+where the words differ, using \(0\to1\to2\to0\). Call the resulting
+tournament \(T_h\). Every vertex has \((Q-1)/2\) outneighbors, by
+summing \(3^{h-j}\) over the possible first differences \(j\).
+For any pair of vertices, at most \(Q/3\) third vertices form a
+directed triangle with them. Indeed a third word differing earlier
+than the pair compares identically with both. At the first difference
+of the pair the third word must use the remaining letter, since
+otherwise one vertex of the triangle beats both others or loses
+to both.
+
+Let \(\D_h\) consist of \(4\)-graphs admitting a labeling by
+\(T_h\) with the following allowed multisets of labels on edges:
+\begin{enumerate}
+\item \(i,i,i,j\) with \(i\to j\),
+\item \(i,i,j,l\) with \(i,j,l\) distinct and their tournament
+transitive.
+\end{enumerate}
+For example, a triple of three different labels on a directed
+triangle has no possible fourth label. A pure triple of label
+\(i\), on the other hand, may use any outneighbor of \(i\).
+
+\begin{lemma}\label{lem:tournament}
+The class \(\D_h\) excludes products at every \(s>0\).
+If a triple system \(U\) on \(m\) vertices contains every triple
+from three different parts of a partition into \(Q\) classes
+of proportions within \(\eta\) of \(1/Q\), it admits a graph
+\(V\in\D_h\) such that for every triple \(R\notin E(U)\),
+\[
+  |N_V(R)|/m\ \ge\
+  \min\left\{\frac{Q-1}{2Q},\,\frac23-\frac2Q\right\}-Q\eta .
+\]
+\end{lemma}
+\begin{proof}
+Assume such a product has a labeling. Whenever a present
+label can be eliminated by deleting at most two entries in each
+factor, do so. We remove at most \(2Q\) entries per factor. For
+sufficiently large factors the remaining product is nonempty and
+every compatible triple still has a completion there. Any three
+remaining labels, with repetitions allowed, can be realized on
+a compatible triple. Indeed the projections of two previous
+choices cannot eliminate a remaining label.
+
+Let \(S\) be the set of remaining labels. For any \(i\in S\)
+a compatible triple of label \(i\) requires an outneighbor in
+\(S\). A finite tournament in which every vertex has an
+outneighbor has a directed triangle. Indeed following outgoing
+edges gives a directed cycle, and a chord of a shortest cycle
+of length greater than three gives a shorter one. A compatible
+triple on the three labels of this triangle has no completion,
+a contradiction.
+
+For the numerical bound label the classes by the words and use
+all allowed edges. A missing triple either is pure, in which case
+it has all the outneighbor classes available, or has two labels
+\(i,j\), in which case every class outside \(\{i,j\}\) making
+a transitive triple with \(i,j\) is available. The two counts
+above give the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:parts}
+For each irrational algebraic \(x\in(0,1)\), each positive
+integer \(Q\), and each \(\eta>0\), there is a finite family
+\(\F\) of \(3\)-graphs of density \(x\) with the following
+property. For all sufficiently large \(m\) there is an
+\(\F\)-free \(3\)-graph \(U\) with \(\co(U)\ge (x-o(1))m\)
+on \(m\) vertices admitting a partition as in
+Lemma~\ref{lem:tournament} with \(Q\) parts and error \(\eta\).
+\end{lemma}
+\begin{proof}
+We use the lower construction in the proof of
+\cite[Proposition 8.1, pp.~23--24]{Family} with \(k=3\)
+and \(\ell=2\). We spell out the extra partition property
+since the value of the density alone would not yield it.
+
+The construction permits an arbitrarily large fixed upper
+convergent denominator \(q\) of \(x\). For each such sufficiently
+large choice it supplies a finite family of density \(x\) and
+an avoiding construction of the indicated minimum codegree.
+Its \(q\) label classes have limiting proportions at most \(2/q\).
+All triples allowed by the window rules are included subject to
+the graph link restrictions. A rule on a pair of a single label
+can affect only triples with two equal labels. The remaining pair
+tests in \cite[Section 8]{Family} each use two labels from the
+set of special labels. A deleted pair in a graph link also has
+both endpoints among special labels, even when the third vertex
+has the distinguished label \(B\) of that construction. There
+are only \((\log q)^{O_x(1)}\) special labels. Thus every missing
+triple contains two vertices of the same label or two vertices
+with special labels.
+
+Group all special labels together as one block and take the
+other labels as individual blocks. For \(q\) sufficiently large,
+then \(m\) sufficiently large, every block has proportion less
+than \(\min(\eta,1/(2Q))\). In any ordering of the blocks cut
+just after the partial sums first reach \(j/Q\) for
+\(1\le j<Q\). Each boundary overshoots by less than \(\eta\),
+so every part differs from \(1/Q\) by less than \(\eta\) in
+proportion. Every missing triple has two vertices in a common
+block and hence in a common part.
+\end{proof}
+
+For \(0<x<1/2\) irrational algebraic, first choose \(h\) so
+that the minimum in Lemma~\ref{lem:tournament} exceeds \(x\),
+then take \(\eta\) sufficiently small. We obtain
+\eqref{eq:input} with a fixed positive surplus in the second
+line, for a class excluding products at every positive rate.
+The surplus will be used only on missing triples.
+
+\section{Adjoining an independent set}\label{sec:enlarge}
+
+Write \(\Psi(t)=1/(2-t)\). We recall the finite-family
+version of the standard transfer for this map
+\cite{ADLY,Fields}, including the lower construction we need.
+
+\begin{lemma}\label{lem:join}
+For a finite family \(\F\) of \(k\)-graphs of density \(t<1\),
+there is a finite family \(\F^+\) of density \(\Psi(t)\)
+avoided by every graph admitting a partition into an
+\(\F\)-free class and an independent class.
+The family \(\F^+\) can be taken to be a singleton if \(\F\)
+is a singleton.
+\end{lemma}
+\begin{proof}
+Take \(k-1\) disjoint members of \(\F\), with repetitions
+allowed. To every transversal of their vertex sets attach a
+fresh member of \(\F\), joining the transversal to each of its
+vertices. Use all choices independently to form \(\F^+\).
+In a partition as above each of the original copies contains a
+vertex in the independent class. The transversal of these
+vertices has its attachment entirely in the other class,
+a contradiction. Taking the \(\F\)-free part of proportion
+\(b=\Psi(t)\) with near-optimal minimum codegree and using
+all crossing edges gives the lower bound, since
+\(1-b+tb=b\).
+
+Conversely, in a large host with \(\co\ge(b+\eps)n\), there
+are \(k-1\) disjoint original copies since \(b>t\). Each
+transversal neighborhood \(W\) has size at least
+\((b+\eps)n\) and induces minimum codegree at least
+\(|W|-(1-b-\eps)n\). Its relative minimum codegree is at least
+\(1-(1-b-\eps)/(b+\eps)>t\) by a fixed margin. Hence all
+attachments can be found disjointly, as there are only boundedly
+many vertices to avoid. With a single input graph the choices
+give just one isomorphism type.
+\end{proof}
+
+\begin{proposition}\label{prop:complete}
+For every irrational algebraic \(x\in(0,1)\) and every
+\(s\in(0,1)\), there is a finite family \(\F\) of triple
+systems of density \(x\) satisfying \eqref{eq:input} for a class
+excluding products at \(s\). In the second line of
+\eqref{eq:input} we can require at least \((x+\lambda)m\)
+neighbors for some fixed \(\lambda>0\).
+\end{proposition}
+\begin{proof}
+We have proved the assertion for \(x<1/2\). Since
+\[
+         \frac1{1-\Psi(t)}=1+\frac1{1-t},
+\]
+it suffices to pass from \(t\) to \(b=\Psi(t)\).
+Indeed subtracting integers from \(1/(1-x)\) until it lies
+in \((1,2)\) reduces the claim to that case, preserving algebraicity
+and irrationality under the inverse change of variables.
+
+Use the assertion for \(t\) with parameter \(s/2\). Denote the
+graphs by \(U_C,V_C\), the class by \(\V_C\), and the surplus by
+\(\lambda\). Choose a single \(4\)-graph \(F_0\) with
+\(0<v=\gamma(F_0)<s/2\), possible by Piga and
+Schülke~\cite{PS}. The class of \(F_0\)-free graphs excludes
+products at \(s/2\), since copies of \(F_0\) in all sufficiently
+large factors can be aligned.
+
+Split the \(m\) vertices into \(C,D\) of proportions \(b,1-b\)
+up to rounding. On \(C\) take the given pair at order \(|C|\).
+For the new triple system use \(U_C\), all triples meeting
+both parts and none inside \(D\). Lemma~\ref{lem:join} gives
+the finite forbidden family and the first line of
+\eqref{eq:input}. The missing triples are precisely the triples
+of \(D\) and the missing triples inside \(C\).
+
+A difficulty arises if we simply join every triple in one part
+to every vertex of the other. Even with both internal graphs
+empty, the resulting \(4\)-graph with equal parts has minimum
+codegree ratio approaching \(1/2\). We use the surplus at \(C\)
+to prevent this case. Fix an integer \(J\ge3\) so large that
+\(3(1-b)/J<b\lambda/2\).
+
+Define the new monotone class \(\V\) by allowing any partition
+\(C,D\) with internal \(4\)-graphs in \(\V_C\) and the
+\(F_0\)-free class, respectively. Allow all edges with three
+vertices in \(D\), and no edge with two in each part. For
+each \(w\in D\) require a map \(f_w:C\to[J]\) such that the
+three \(C\)-vertices on any edge with sole \(D\)-vertex \(w\)
+have pairwise distinct values under \(f_w\).
+
+This class excludes products at \(s\). Indeed, suppose such a
+product has a representation. Both parts survive any deletion
+of at most \(J+1\) entries per factor by the internal exclusions
+at \(s/2\), for sufficiently large factors. Choose a tuple
+\(w\in D\) and \(J+1\) tuples of \(C\), all compatible, by
+successively avoiding used entries. Two of the latter tuples
+agree under \(f_w\). Together with \(w\) they have no completion,
+contrary to positive codegree in every factor.
+
+For the construction of \(V\) use \(V_C\) on \(C\) and a
+near-extremal \(F_0\)-free graph on \(D\). Take independent
+uniform values of all maps and include all permitted crossing
+edges. Each triple of \(C\) has independent chances at least
+\(1-3/J\) of extension by the vertices of \(D\). By concentration
+and a union bound we may ensure that each such triple has at least
+\((1-3/J)|D|-o(m)\) such extensions. A missing triple in \(C\)
+therefore has normalized degree at least
+\[
+      b(t+\lambda)+(1-b)(1-3/J)-o(1)
+                   \ge b+b\lambda/2-o(1).
+\]
+A triple of \(D\) has normalized degree at least
+\(b+(1-b)v-o(1)\). Thus both kinds have a fixed positive surplus,
+as required for the next step.
+\end{proof}
+
+\section{Prescribed values in every uniformity at least four}
+
+
+The reciprocal shift by one in Theorem~\ref{thm:unconditional}
+will suffice for the higher uniformities. First we record a
+variation giving shifts arbitrarily close to one from above.
+This uses \(r=k-1\), \(t=3\) in Theorem~\ref{thm:transfer}
+with a nonempty first family.
+
+\begin{lemma}\label{lem:high}
+For \(k\ge5\) and every integer \(h\ge2\), the number
+\(x=1-1/h\) is attained by a finite family of \((k-1)\)-graphs
+satisfying \eqref{eq:input} for a class excluding products at
+every \(s>0\).
+\end{lemma}
+\begin{proof}
+Start with a single \((k-1)\)-edge and apply
+Lemma~\ref{lem:join} \(h-1\) times. The resulting graph of
+density \(1-1/h\) is avoided by the complete \(h\)-colorable
+\((k-1)\)-graph \(U\) on balanced classes, whose edges are all
+nonmonochromatic \((k-1)\)-sets. Indeed one can remove its last
+independent class and use induction. Its minimum codegree is
+\((x-o(1))m\).
+
+Allow in \(V\) only edges having \(k-1\) vertices in one class
+and one in a different class. Taking all these edges supplies
+every missing \((k-1)\)-set with \((x-o(1))m\) completions.
+The monotone class admitting such a coloring, with unrestricted
+class sizes, excludes products at every positive rate. Choose
+two product edges whose entries are disjoint in every coordinate
+by finding two disjoint edges in each factor. From each edge
+select two vertices of different colors. Among the resulting
+four compatible tuples no color occurs more than twice.
+Extend them to an edge in the product using \(k\ge5\) and the
+positive codegrees of the factors. No color can occur \(k-1\)
+times, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:high}
+If \(k\ge5\), \(h\ge2\), and \(y\in(0,1)\) is the codegree density
+of any finite family of triple systems, then
+\[
+                   \left(\frac{h}{h-1}+\frac1y\right)^{-1}
+                         \in\Gamma_k .
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:transfer} with the first input supplied
+by Lemma~\ref{lem:high}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix \(0<\alpha<1/2\). For \(k\ge5\), the number \(x=\alpha/(1-\alpha)\) is algebraic
+and lies strictly between zero and one. It is the codegree
+density of a finite family of triples by
+\cite[Proposition 8.1]{Family}. Theorem~\ref{thm:unconditional}
+gives \(x/(1+x)=\alpha\in\Gamma_k\).
+
+For \(k=4\) and \(\alpha\) irrational take \(x=y=2\alpha\).
+For rational \(\alpha\), choose a quadratic irrational \(x\) in
+\((\alpha/(1-\alpha),1)\) and set
+\[
+                       y=\frac{\alpha x}{x-\alpha}.
+\]
+Then \(y\in(0,1)\) is also irrational algebraic, since the
+transformation is its own inverse and has rational coefficients.
+In either case apply Proposition~\ref{prop:complete} to both
+inputs with \(s=\alpha/2\). Theorem~\ref{thm:transfer} gives
+\(\alpha\in\Gamma_4\).
+
+A single edge realizes zero. The iterates of \(\Psi\) take
+\([0,1/2)\) onto the intervals
+\([j/(j+1),(j+1)/(j+2))\), \(j\ge0\), and both \(\Psi\)
+and its inverse preserve algebraicity on the corresponding
+domains. The singleton assertion of Lemma~\ref{lem:join}
+therefore gives all remaining values.
+\end{proof}
+
+For instance, to realize \(\alpha=\sqrt2/10\) in uniformity four,
+use two copies of the same input at \(\sqrt2/5\). In this case
+\(Q=9\) gives a minimum of \(4/9\) in
+Lemma~\ref{lem:tournament} before rounding and partition errors.
+This leaves a positive surplus for the internal edges even with
+a fixed partition error. The two shadows impose the exact
+threshold while the surplus keeps the construction feasible.
+
+The three-uniform case remains open in this argument. There a
+root has only two positions, and the two mixed tests in
+Theorem~\ref{thm:transfer} would require a shadow on pairs on
+one side and a full triple system on the other. The proof of
+Lemma~\ref{lem:lift} needs a free position outside each tested
+edge to complete its prescribed coordinates in the other factors.
+
+\section*{Acknowledgment}
+I asked for an open problem with a documented history of
+partial results and for a comparison with the strongest previous
+theorems on that problem. I also asked for extensions beyond
+the original question where possible. Here these choices led
+to examining the gap between prescribing a number field and
+prescribing a particular value for a single forbidden graph.
+Astra, an AI assistant from OpenAI, identified the problem,
+developed the constructions and proofs, checked the arguments
+and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{6bp}
+\raggedright
+\bibitem{ADLY}
+J. Ai, L. Ding, H. Liu, and H. Yang,
+Tree suspensions and transfer functions for single degree Turán
+spectra, preprint, 2026, \arxiv{2607.06518}.
+
+\bibitem{Erdos}
+P. Erdős, On extremal problems of graphs and generalized graphs,
+\emph{Israel J. Math.} \textbf{2} (1964), 183--190.
+
+\bibitem{GPRS}
+J. Gao, O. Pikhurko, M. Rong, and S. Sun,
+Rational codegree Turán density of hypergraphs,
+\emph{Bull. Lond. Math. Soc.} \textbf{58} (2026), e70577,
+\arxiv{2601.00758}.
+
+\bibitem{LL}
+H. Li and X. Liu, From forbidden families to single forbidden
+hypergraphs, manuscript, 2026,
+\href{https://github.com/xliu2022/singleton-transfer-lean/blob/c425fe4dbb47504170dacc565177cc22900f43bb/docs/forbidden_families-original.pdf}{archived manuscript}.
+
+\bibitem{MZ}
+D. Mubayi and Y. Zhao, Co-degree density of hypergraphs,
+\emph{J. Combin. Theory Ser. A} \textbf{114} (2007), 1118--1132,
+\href{https://doi.org/10.1016/j.jcta.2006.11.006}{doi:10.1016/j.jcta.2006.11.006}.
+
+\bibitem{Family}
+Z. Nie, Prescribed algebraic numbers as degree Turán densities,
+\href{https://github.com/GhoulRabbit/algebraic-degree-turan-densities/tree/v1.0}{preprint, version 1.0}, 2026.
+
+\bibitem{High}
+Z. Nie, Rational codegree Turán densities of single hypergraphs,
+\href{https://github.com/GhoulRabbit/rational-single-codegree-turan/tree/v1.0}{preprint, version 1.0}, 2026.
+
+\bibitem{Four}
+Z. Nie, Single codegree Turán densities of 4-graphs,
+\href{https://github.com/GhoulRabbit/single-codegree-densities-four/tree/v2.0}{preprint, version 2.0}, 2026.
+
+\bibitem{PS}
+S. Piga and B. Schülke, Hypergraphs with arbitrarily small
+codegree Turán density,
+\emph{Bull. Lond. Math. Soc.} \textbf{58} (2026), e70348,
+\arxiv{2307.02876}.
+
+\bibitem{Dense}
+Y. Xiao and H. Yang, Denseness of single degree Turán spectra,
+preprint, 2026, \arxiv{2612.20082}.
+
+\bibitem{Fields}
+Y. Xiao and H. Yang, Prescribed number fields in single degree
+Turán spectra, preprint, 2026, \arxiv{2611.41011v2}.
+\end{thebibliography}
+\end{document}
