@@ -33,26 +33,24 @@
 Prescribed algebraic codegree densities\\of single hypergraphs\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 29 December 2026
+\vspace{3pt}Version 2.0, 29 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-For every \(k\ge4\), every real algebraic number in \([0,1)\)
+For every \(k\ge3\), every real algebraic number in \([0,1)\)
 is the codegree Turán density of a single finite \(k\)-uniform
-hypergraph. This extends rational realization in these uniformities
-to prescribed algebraic values. If \(x,y>0\) are the codegree
-densities of arbitrary finite families of \(r\)-graphs and
-\(t\)-graphs, respectively, with \(r,t\ge4\), then
-\(xy/(x+y)\) is the density of one \((r+t-2)\)-graph.
-The transfer extends to inputs of uniformity three under a
-condition on completing missing edges on the opposite side. In the proof, forbidding a single
-intersection size makes the components of certain graph links
-monochromatic. Paths in these components transmit a coloring from one factor of a categorical
-product to a bounded obstruction, even when the excess in codegree
-is arbitrarily small. An iterated three-cycle supplies completions
-for missing triples at small densities in uniformity four.
-We extend the construction to larger inputs by adjoining
-independent sets.
+hypergraph. This extends the rational realization theorem to
+prescribed algebraic values in all uniformities. For triples,
+we encode algebraic constraints by symbols on pairs. The
+neighborhood of a pair identifies its symbol even after
+projection from a categorical product, where a graph link
+may have lost all large cliques. For \(k\ge4\) we give a
+transfer from finite families. If \(x,y>0\) are the codegree
+densities of finite families of \(r\)-graphs and \(t\)-graphs,
+respectively, with \(r,t\ge4\), then \(xy/(x+y)\) is the density
+of one \((r+t-2)\)-graph. Short paths in graph links transmit
+a partition from a single factor to a bounded obstruction
+whose order is independent of the excess in codegree.
 
 \section{The single-forbidden spectrum}
 
@@ -70,21 +68,25 @@ Zhao~\cite[Proposition 1.2]{MZ}. Write \(\gamma(F)=\gamma(\{F\})\)
 and let \(\Gamma_k\) be the set of all such single-graph values.
 
 \begin{theorem}\label{thm:main}
-Let \(k\ge4\) and let \(\alpha\in[0,1)\) be real algebraic.
+Let \(k\ge3\) and let \(\alpha\in[0,1)\) be real algebraic.
 There is a finite \(k\)-graph \(P\) with \(\gamma(P)=\alpha\).
 \end{theorem}
 
 Gao, Pikhurko, Rong and Sun~\cite[Theorem 1.1 and Conjecture
 1.2]{GPRS} realized every rational value by a finite family and
 asked for a single forbidden graph in each uniformity \(k\ge3\).
-The rational case of Theorem~\ref{thm:main} was proved
-in~\cite{Four,High}. For a single graph, Xiao and
+The rational case in all uniformities is
+\cite[Theorem 1.1]{High}, following the four-uniform result
+of~\cite{Four}. For a single graph, Xiao and
 Yang~\cite[Theorem 1.1]{Fields} realized generators of each real
 number field arbitrarily close to one. They also proved denseness
 of \(\Gamma_k\) when \(k\ge5\)~\cite[Theorem 1.1]{Dense}.
 For example, Theorem~\ref{thm:main} prescribes the particular
-value \(\sqrt{2}/10\) already in uniformity four. The
-three-uniform case is left open.
+value \(\sqrt{2}/10\) already for triples. The first version
+of this paper treated \(k\ge4\). Sections~\ref{sec:obstruction}--\ref{sec:all3}
+give the triple construction and can be read independently
+of that argument, apart from the elementary
+Lemma~\ref{lem:join}.
 
 Allowing a finite family gives all real algebraic values in
 every uniformity \(k\ge3\)~\cite[Proposition 8.1]{Family}.
@@ -753,7 +755,7 @@ A triple of \(D\) has normalized degree at least
 as required for the next step.
 \end{proof}
 
-\section{Prescribed values in every uniformity at least four}
+\section{Prescribed values in every uniformity at least four}\label{sec:higher}
 
 
 The reciprocal shift by one in Theorem~\ref{thm:unconditional}
@@ -804,7 +806,7 @@ Apply Theorem~\ref{thm:transfer} with the first input supplied
 by Lemma~\ref{lem:high}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\begin{proof}[Proof of Theorem~\ref{thm:main} for \(k\ge4\)]
 Fix \(0<\alpha<1/2\). For \(k\ge5\), the number \(x=\alpha/(1-\alpha)\) is algebraic
 and lies strictly between zero and one. It is the codegree
 density of a finite family of triples by
@@ -839,12 +841,920 @@ This leaves a positive surplus for the internal edges even with
 a fixed partition error. The two shadows impose the exact
 threshold while the surplus keeps the construction feasible.
 
-The three-uniform case remains open in this argument. There a
-root has only two positions, and the two mixed tests in
-Theorem~\ref{thm:transfer} would require a shadow on pairs on
-one side and a full triple system on the other. The proof of
-Lemma~\ref{lem:lift} needs a free position outside each tested
-edge to complete its prescribed coordinates in the other factors.
+\section{A finite obstruction for triples}\label{sec:obstruction}
+
+The remaining uniformity is three. In a transfer from two
+shadows one would now have to place a whole triple on one
+side. There is no free position in that edge for extending
+its prescribed entries in the other factors. A related problem
+arises in using the algebraic construction of~\cite{Family}.
+There one controls the missing pairs in a graph link by
+forbidding a clique. A product may conceal the entire violation:
+a product of a clique and a bipartite graph is bipartite.
+For example, take one link containing a triangle and another
+consisting of an edge. Their product on these vertices is a
+six-cycle. Projecting a proper two-coloring of this cycle to
+the three vertices of the triangle can assign both colors to
+each vertex.
+
+We will instead assign symbols to pairs. The neighborhood of
+the pair determines its symbol. Indeed, if two symbols were
+possible, every neighbor would have to lie in an intersection
+of two sets of total available mass strictly below the required
+codegree. The same argument will work with the full degree in
+one factor of a product. We first give two facts that let us
+use a strict gap of this kind at an exact target.
+
+\subsection{Determining vertex labels}
+
+Use a finite alphabet \(D\) and a symmetric list of allowed
+edge triples, with repetitions permitted. Write \(M[a,b]\)
+for the allowed third labels. Let \(\mathcal A\) require
+this rule and the avoidance of a finite list of labeled
+subgraphs. A labeling in \(\mathcal A\) has a law \(u\),
+the vector of its label proportions. We refer to a graph as
+belonging to a class of labelings when it admits such a labeling.
+
+\begin{lemma}\label{lem:obstruction}
+Let \(0<g<1\). Suppose that every limit \(u\) of laws in
+\(\mathcal A\) along orders tending to infinity at minimum
+codegree ratio at least \(g-o(1)\) has full support, and that
+for each \(a\ne b\) in \(D\) there is an \(i\in D\) with
+\begin{equation}\label{eq:separate}
+                  u(M[i,a]\cap M[i,b])<g .
+\end{equation}
+A subclass \(\C\) may also require a symbol from a finite list
+on each pair of specified label types. For such a pair with
+symbol \(c\) all neighbors must have labels in a given set
+\(L_c\) for this type. Require \(u(L_c\cap L_{c'})<g\) for any
+two different symbols at the same type, for every limit above.
+Further constraints on the labeled vertices and the symbols
+are allowed if violations involve boundedly many vertices.
+
+There is a constant \(B_0\) such that every sufficiently large
+graph of minimum codegree ratio at least \(g\) outside
+\(\C\) has a subgraph of order at most \(B_0\) outside \(\C\).
+\end{lemma}
+\begin{proof}
+All the gaps, including the lower bounds on the masses of labels,
+are uniform by compactness. In particular there is a small
+\(\tau>0\) such that on every sufficiently large graph in
+\(\mathcal A\) at ratio at least \(g-4\tau\), all labels
+occur at least twice and every required intersection bound
+holds with right side \(g-5\tau\), with \(i\) chosen as needed.
+Failure as \(\tau\downarrow0\) would give a contrary limit.
+
+In the given graph on \(n\) vertices take a set \(W\) of
+sufficiently large fixed size \(m\) at ratio at least
+\(g-\tau\) such that all but at most \(\tau n\) outside vertices
+\(x\) satisfy
+\[
+ |N(x,y)\cap W|\ge (g-2\tau)m\qquad\text{for all }y\in W .
+\]
+Indeed, for a uniform sample the internal estimate follows by a
+hypergeometric tail bound conditional on the sampled pair.
+For a fixed outside vertex, conditional also on its exclusion,
+the failure probability is at most \(m\exp(-\Omega_\tau(m))\).
+Take expectations and use Markov's inequality.
+
+Fix any labeling of \(W\) in \(\mathcal A\). Each good \(x\)
+has at most one possible label from the triples with two entries
+in \(W\): two choices violate \eqref{eq:separate} at a vertex
+\(y\) of label \(i\). If none is possible, include \(x\) as
+a witness. Otherwise these vertices and \(W\) form a labeled
+set \(U\) of size at least \((1-\tau)n\). A violation of
+\(\mathcal A\) on \(U\) has bounded size, and including \(W\)
+forces the labels of all its vertices. In the absence of a
+violation the intersection bounds hold on \(U\), since the
+loss of codegree is at most \(\tau n\). Apply the same uniqueness
+argument with \(U\) in place of \(W\) to the remaining vertices.
+For each rejected label retain one edge witnessing its rejection
+against \(U\). Thus the label or the impossibility of labeling
+any one vertex has a bounded certificate.
+
+If these forced labels satisfy \(\mathcal A\) everywhere,
+the symbol bound gives at most one possible symbol per specified
+pair. As before, each rejection needs just one neighbor and
+its label certificate. A missing symbol or a violation of any
+further rule now gives a bounded witness. Taking the union over
+all labelings of \(W\) proves the lemma.
+\end{proof}
+
+\subsection{Products and the three phases}
+
+We recall the additional requirement used in~\cite[Section 12]{High}.
+A phased triple system has vertex labels in \(\mathbb Z/3\mathbb Z\)
+summing to 1 on every edge. An aligned product is the induced
+subgraph of a product of one or more such systems on the tuples
+of common phase. Compatible pairs still have the whole product
+of their projected neighborhoods, since the output phase is
+prescribed.
+
+For \(g<1/3\), say that \(g\) is realized with alignment if for
+every \(1/5<\theta<1/3\) there is a single \(P\) of density
+\(g\) having a homomorphism to every aligned product of sufficiently
+large phased factors at ratio at least \(\theta\), uniformly
+in their number. We will also require arbitrarily large graphs
+at ratio \(g-o(1)\) admitting no homomorphism from \(P\).
+For an ordinary realization we use just this last requirement
+and \(\gamma(P)=g\).
+
+Here is how we choose the factors. Suppose \(\C\) is closed
+under pullback by homomorphisms, has examples at ratio \(g-o(1)\)
+of unbounded orders, and has no examples of arbitrarily large
+orders at any fixed ratio above \(g\). Suppose also that
+Lemma~\ref{lem:obstruction} applies. Fix any small \(\eta>0\).
+Use as ordinary factors all types of order \(m\) at ratio
+at least \(g-\eta\) containing a subgraph of order at most
+\(B_0\) outside \(\C\). Here and below the orders \(m\) can
+be taken arbitrarily large after \(\eta,B_0\) are fixed.
+For alignment choose \(1/5<\theta_0<\theta\) and include
+one further factor \(A_0\), the aligned product of all phased
+types of a fixed sufficiently large order \(m_0\) at ratio
+at least \(\theta_0\). Sampling a phased set of order \(m_0\)
+in each factor shows that \(A_0\) maps to every aligned
+product in the requirement. We may use a projection repeatedly.
+
+If the resulting product \(P\) is outside \(\C\), it has
+the desired properties. For the upper bound, fix \(\eps>0\)
+and first sample a large constant number \(N(\eps)\) of vertices
+at ratio at least \(g+\eps/2\) in a host at ratio at least
+\(g+\eps\). A positive fraction of the samples work. Each contains
+a bounded obstruction by the lemma. Sample down to \(m\) vertices
+keeping its vertices to obtain an ordinary factor. This last
+sampling uses slack \(\eta\), independently of \(\eps\), and
+\(N(\eps)\) may be taken as large as needed. Some ordinary type
+therefore occurs with positive density by counting extensions
+to \(N(\eps)\) vertices. The complete partite subgraph theorem
+of Erdős~\cite{Erdos} gives a blow-up of that type containing
+\(P\), as in~\cite[Lemma 2.1]{High}. The lower bound follows
+by pullback. For the empty list of transverse factors in product
+arguments we use one empty tuple compatible with itself and
+allow the triple of empty tuples.
+
+\section{Algebraic inputs for the triple construction}\label{sec:arithmetic}
+
+We now prove the following base case for the transformations
+at the end of the paper.
+
+\begin{proposition}\label{prop:small}
+Every irrational algebraic \(g\in(0,1/5)\) is realized with
+alignment.
+\end{proposition}
+
+Set
+\[
+                         x=\frac{g}{1-2g}<\frac13 .
+\]
+For example, the target \(g=\sqrt2/10\) gives
+\(x=(5\sqrt2+2)/46\). The two labels \(0,1\) will each receive mass \(g\). The rest
+of the vertices will have labels \(Y_i\), with indices on a
+circle. Within this last set the required relative codegree of
+a pair of equal labels is \(x\). We specify the inputs from
+\cite[Sections 6--8]{Family} used to make this value exact.
+
+\subsection{Circular intervals and their surplus}
+
+Take an upper convergent \(b/q\) of the irrational \(x\), with
+preceding convergent \(a/h\), and take \(q\) arbitrarily large.
+Thus
+\[
+ bh-aq=1,\qquad t_*=b-qx<\frac1{q+h},\qquad
+ m_*=\frac{1-ht_*}{q}>t_*>0,\qquad \beta=\frac{t_*}{m_*}.
+\]
+Write \(W_i=(i,i+b]\) on \(\mathbb Z/q\mathbb Z\), and \(C\)
+for their incidence matrix, with rows indexed by \(i\).
+A probability vector \(v\) with \(v(W_i)\ge x\) on its
+support has full support. Indeed, on reversing the circle,
+\cite[Lemma 4.1]{Family} gives a fraction in \([x,b/q]\)
+of denominator at most the support size, and the determinant
+identity excludes all denominators below \(q\).
+
+For \(Cv=\delta\mathbf1+f\), \(f\ge0,\ \delta\ge x\),
+put \(t=\sum f_i=b-q\delta\). By the inverse in
+\cite[Section 6]{Family},
+\begin{equation}\label{eq:mass3}
+ m(t):=\frac{1-ht}{q}\le v_j\le m(t)+t\le 2/q,\qquad
+ v_{i+1}\ge m(t)+f_i .
+\end{equation}
+In particular
+\[
+       v(W_i\cap W_j)\le\delta-m_*\quad (i\ne j),
+       \qquad \sum_i f_i/v_0\le\beta .
+\]
+The intersection estimate follows by deleting one of the
+two initial entries, since \(2b<q\). The last inequality is
+strict for \(\delta>x\). Call an index low if its entry in
+row 0 of \(C^{-1}\) is the smaller of the two values there.
+For \(z\ge0\) supported on low indices with sum \(\beta\),
+the equation \(Cv=x\mathbf1+m_*z\) gives a probability law
+with \(v_0=m_*\). In any interval immediately before 0 of
+fixed positive relative length we can use any fixed power
+of \(\log q\) low indices with gaps at least any prescribed
+fixed power of \(\log q\), by~\cite[Lemma 6.1]{Family}.
+By taking a subsequence they all lie in
+\[
+                S=[-s,0],\qquad s=o(q),
+\]
+with room for the auxiliary indices used below.
+
+\subsection{The arithmetic constraints}
+
+We use the following exact statement of~\cite[Proposition 7.1]{Family}.
+There is an even \(J\) of polynomial size in \(q\), and a
+system on nonnegative variables \(z_i\) of total size
+\((\log q)^{O_x(1)}\). Set \(L=1/J\). Its constraints have
+three forms, where \(e\) has entries in \(\{-1,0,1\}\):
+\begin{align*}
+  &z_i\ge L,\\
+  &e\cdot z\ge0,\\
+  &z_i,z_j\ge L,\qquad
+      e\cdot z\ge L-\sqrt{(z_i-L)(z_j-L)},\qquad e_i=e_j=0 .
+\end{align*}
+Pairs in the last line are disjoint and avoid the unit
+constraints in the first line. The minimum sum of variables
+is \(\beta\). This remains true when a separate nonnegative
+error may be added to the left side of each signed inequality
+and is included in the cost. There is an optimum without errors
+with \(z_i,z_j\le2L\) on all pairs. Assign all variables to
+separated low indices in \(S\), leaving 0 unused. We denote
+the index 0 by \(B\) when it appears as a subscript on \(Y\).
+
+The third constraint encodes a geometric mean by shifting
+both diagonal variables by \(L\). In particular, to impose
+\(b'^2\le a'c'\) on three nonnegative quantities one can use
+diagonal values \(L+a',L+c'\) and the signed expression
+\(L-b'\). Chains of these constraints encode successive powers
+of a real root in the proof of~\cite[Proposition 7.1]{Family}.
+
+We implement the third constraint using pair symbols. At a fixed vertex
+of label \(Y_B\), let the frequencies of the \(J\) symbols
+on pairs to vertices of \(Y_i,Y_j\) be \(p,r\). The proportions
+of equal symbols for two independent draws of respective
+types \(ii,jj,ij\) are \(\|p\|^2,\|r\|^2,p\cdot r\).
+After averaging over the fixed vertex denote these by
+\(D_i,D_j,D_{ij}\). Subtract the uniform vector from each
+law and apply Cauchy's inequality to the centered vectors
+over all fixed vertices. This gives
+\begin{equation}\label{eq:pair3}
+ D_i,D_j\ge L,\qquad
+ D_{ij}\ge L-\sqrt{(D_i-L)(D_j-L)} .
+\end{equation}
+Equality at any prescribed diagonal values in \([L,2L]\)
+is attained by the two probability vectors
+\(L\mathbf1+\sqrt{D_i-L}\,w\) and
+\(L\mathbf1-\sqrt{D_j-L}\,w\), where \(w\) has half its entries
+\(1/\sqrt J\) and half \(-1/\sqrt J\). The one-type bound
+uses just the uniform law.
+
+
+\subsection{Windows separated from translates}
+
+We need each mixed test to have small intersection with
+\emph{every} cyclic interval of length \(b\), including
+translates far from the test's own indices. Identify \(i\)
+with \(i/q\) on \(\mathbb R/\mathbb Z\). Choose \(\lambda>0\)
+so small that \(20\lambda<\min(x,1/3-x)\). Define
+\[
+ E=(2\lambda,4\lambda]\ \cup\
+   (5\lambda,x+2\lambda]\ \cup\
+   (x+4\lambda,x+5\lambda].
+\]
+This set has length \(x\). Its intersection with any arc of
+length \(x\) has length strictly below \(x\), with a uniform
+gap by compactness. Enlarge it slightly to a finite union
+\(D_*\) of intervals of total length \(x+\nu\) inside
+\((\lambda,x+6\lambda)\), keeping a uniform gap. Write \(D_q\)
+for its indices on the circle of order \(q\).
+
+We record a useful consequence of irrationality. If probability
+laws \(v\) on the circles of order \(q\to\infty\) give every
+translate of an interval of length \(x+o(1)\) mass at least
+\(x-o(1)\), they converge to length measure, uniformly on
+intervals. To see this, a weak limit gives every closed arc
+of length \(x\) mass at least \(x\), by first enlarging the
+arc slightly at each end. Integrating over the starting point
+gives equality almost everywhere. The Fourier coefficients
+of the interval indicator are nonzero at all nonzero frequencies, since \(x\) is irrational. Convolution
+therefore forces the limit to have all nonconstant Fourier
+coefficients zero. Uniformity on intervals follows by bracketing
+the endpoints on a finite grid. In particular this applies
+uniformly to all laws \(Cv\ge x\mathbf1\).
+
+For each signed inequality choose a fresh
+\(\rho=5\lambda q+o(q)\) and begin with \(W_\rho\). Perform
+the changes
+\begin{equation}\label{eq:move3}
+  \mathbf1_{W_\rho}+\sum_{(P,R]}
+                       (\mathbf1_{W_P}-\mathbf1_{W_R}).
+\end{equation}
+The intervals are disjoint and lie to the left of \(\rho\)
+within distance less than \(\min(b,q-b)\). Each change inserts
+\((P,R]\) and removes \((P+b,R+b]\), giving a zero-one row.
+For example the difference used at a positive variable \(i\)
+with a fresh right endpoint \(i+1\) adds index \(i+1\) and
+removes \(i+b+1\). The change in mass is exactly
+\(v(W_i)-v(W_{i+1})=v_B(z_i-z_{i+1})\) when
+\(Cv=\delta\mathbf1+v_Bz\).
+Include one interval with endpoints \(2\lambda q+o(q)\),
+\(4\lambda q+o(q)\). The others are in \(S\). At coefficient
+\(1\) start an interval at the variable index and end just
+after it at a fresh index. At coefficient \(-1\) end the
+interval at the variable index and start just before it.
+For a linear inequality give the test a private pair \(i<j\)
+in a free block of \(S\). For a radical inequality use its
+own endpoints \(i<j\), whose coefficients are zero. In both
+cases insert a further interval with fresh endpoints containing
+\(i\) and excluding \(j\), using the gap around \(i\).
+For a radical inequality include \(B\) as well by inserting
+one short interval around 0. To allow fresh right endpoints
+in this last operation we enlarge \(S\) by \(o(q)\) indices
+to the right of 0, still keeping all variables and private
+pairs strictly to its left. Choose all auxiliary endpoints
+and all \(\rho\)'s distinct across the tests, disjoint from
+the variable and root indices and from \(B\). This is possible
+by the spacing above. Denote the resulting window by \(R_{ij}\).
+Outside \(S\) it lies in \(D_q\) for large \(q\), taking
+the enlargement of \(E\) to contain a neighborhood of its
+closure.
+
+If \(Cv=\delta\mathbf1+v_B z\) on all indices, then
+\begin{equation}\label{eq:mixed3}
+ v(R_{ij})=\delta+v_B
+       \left(e\cdot z+\sum_{a\in A_+}z_a-\sum_{a\in A_-}z_a\right),
+\end{equation}
+where the auxiliary sets \(A_+,A_-\) belong only to this
+test. They are disjoint from all variables. Thus positive
+extra terms can be paid for from unused coordinates of \(z\).
+
+Finally choose \(J\) subsets \(D_1,\ldots,D_J\) of \(D_q\)
+and a constant \(\sigma>0\) independent of \(q\) such that
+for every law \(Cv\ge x\mathbf1\)
+\begin{equation}\label{eq:codes3}
+              v(D_c)>x+\sigma,\qquad
+              v(D_c\cap D_{c'})<x-\sigma\quad(c\ne c').
+\end{equation}
+Choose a number \(p\) strictly between \(x/(x+\nu)\) and
+\(\sqrt{x/(x+\nu)}\), and retain each index independently
+with probability \(p\) for each set. The expectations tend
+uniformly to \(p(x+\nu)\) and \(p^2(x+\nu)\), respectively.
+There are at most \(q\) laws to check. Indeed \(v\) is a convex
+combination of the laws \(C^{-1}(x\mathbf1+t_*\mathbf e_j)\),
+where \(\mathbf e_j\) is a coordinate vector, and these are
+probability laws by the inverse formula. By \eqref{eq:mass3}
+each weight is at most \(2/q\). The exponential bound for
+sums of independent bounded variables gives failure probability
+\(\exp(-\Omega(q))\) for each fixed test and law, for a
+sufficiently small fixed \(\sigma\). There are only polynomially
+many choices to test. This proves \eqref{eq:codes3}.
+
+\section{A triple system with identifiable pair symbols}\label{sec:trules}
+
+Use the vertex labels \(0,1,Y_i\), and identify all \(Y_i\)
+as \(Y\) when referring to coarse labels. The coarse triples are
+\[
+                        001,\quad 11Y,\quad 0YY,\quad YYY .
+\]
+Call \(i\) a link index if it has a unit constraint or belongs
+to a radical pair. Use two kinds of designated mixed pairs of
+indices, the test pairs \(i,j\) of \eqref{eq:mixed3} and the
+pairs \(i,B\) with \(i\) a link index. The precise rules follow.
+\begin{enumerate}
+\item Allow \(001,11Y_i\) for every index, and \(0Y_iY_j\)
+for distinct indices whose pair is not designated.
+\item A pair \(Y_iY_i\) must be completed by \(Y_j\) with
+\(j\in W_i\). A test pair \(Y_iY_j\) must be completed by
+\(Y_l\) with \(l\in R_{ij}\). A triple of distinct \(Y\)-indices
+must contain a designated pair.
+\item For a pair of vertices \(u,w\) labeled \(Y_i,Y_B\)
+with \(i\) a link index, assign a symbol \(c(u,w)\in[J]\).
+Allow completion by \(Y_l\) with \(l\in D_{c(u,w)}\).
+Also allow \(l=i\) or, for a radical pair, the partner
+of \(i\). In these additional cases the third vertex \(v\)
+must have \(c(v,w)\ne c(u,w)\).
+\end{enumerate}
+All applicable rules are imposed together. Let \(\C\) be the
+resulting class. The data pull back under homomorphisms.
+Indeed a symbol-bearing pair has two different vertex labels,
+so its images are distinct and the pair symbol pulls back
+along with the vertex labels.
+
+Write \(M\) for the vertex palette in which the symbol rule
+uses the union of its allowed third labels, with the inequality
+of symbols omitted. For \(i\ne j\) we have
+\begin{equation}\label{eq:sparse3}
+ \{l:Y_l\in M[Y_i,Y_j]\}\subseteq S\cup D_q\cup\{i,j\}.
+\end{equation}
+Indeed a triple of distinct indices contains a designated pair
+in \(S\), and its remaining index lies in \(S\cup D_q\).
+Thus every \(YYY\) triple either has a repeated smaller
+index with third index in its window, or has two indices
+in \(S\) and the third in \(S\cup D_q\). In cyclic order orient
+a comparison from \(i\) to any of the next
+\(\lceil (x+7\lambda)q\rceil\) indices. All indices of such
+a triple are pairwise equal or comparable. There is no directed
+triangle, and any set of pairwise comparable indices is
+totally ordered. This is where \(x<1/3\) is used.
+
+\subsection{Attainment}
+
+At the optimum from Section~\ref{sec:arithmetic} take the law
+\(v\) given by \(Cv=x\mathbf1+m_*z\), extending \(z\) by zero.
+Give \(0,1\) masses \(g,g\), and \(Y_i\) mass \((1-2g)v_i\).
+Round the class sizes on \(n\) vertices with \(q\) fixed.
+For each \(w\) labeled \(Y_B\), give vertices of each link
+index independent symbols with the laws following
+\eqref{eq:pair3}, using diagonal values \(z_i,z_j\) for a
+radical pair and the uniform law for a unit. Use independent
+choices for different \(w\). Include every triple meeting
+the rules.
+
+For a pure pair \(Y_iY_i\), a third index in \(W_i\) is
+allowed except for the possible symbol loss at \(B\). Indeed
+a test pair at \(i<j\) admits \(i\) but excludes \(j\) as
+its third index, exactly as required by the pure windows.
+All link indices precede \(B\) within distance \(b\).
+For a test pair all its window entries are allowed with the
+possible loss at \(B\) for a radical pair. The test pairs are
+disjoint, and the only overlap of a test with a symbol
+requirement is at the two endpoints of a radical pair and
+\(B\). The expected losses, in units of \(v_B\) within \(Y\),
+are \(L\) for a unit, \(z_i,z_j\) for the two diagonals,
+and \(L-\sqrt{(z_i-L)(z_j-L)}\) for the mixed pair.
+The arithmetic constraints and \eqref{eq:mixed3} therefore
+give the required relative degree \(x\) within \(Y\).
+The choices at the different completing vertices \(w\) are
+independent for any such fixed pair, so simultaneous errors
+\(o(n)\) suffice by a tail bound and a union bound.
+
+For a pair \(Y_iY_B\) carrying a symbol the entries in
+\(D_{c(u,w)}\) alone suffice by \eqref{eq:codes3}. All its
+third indices there are outside \(S\) and introduce no other
+restriction. Other distinct \(Y\)-pairs see all of 0.
+Pairs \(00,01,11,1Y_i\) see respectively \(1,0,Y,1\).
+A pair \(0Y_i\) sees all \(Y\)-indices except possibly
+\(S\cup\{i\}\), of excluded relative mass \(o_{q\to\infty}(1)\).
+This proves the lower bound.
+
+\subsection{Separation and the upper bound}
+
+Consider first just the vertex palette \(M\) at ratio at least
+\(g-o(1)\) along orders tending to infinity. In any limiting
+law, label 0 has positive mass. Otherwise all positive-mass
+\(Y\)-indices would be pairwise comparable, since an incomparable
+pair can only be completed by 0. There is a positive \(Y\)-mass
+by the rule on \(11\) if necessary. Two copies of a maximal
+positive index force a strictly larger one, a contradiction.
+Now \(00,01\) force masses at least \(g\) each for labels
+1 and 0. The total \(Y\)-mass \(r\) is positive by \(11\).
+Normalize within \(Y\) to a law \(v\). Pure pairs give
+\(v(W_i)\ge g/r\ge x\) on its support. Thus it has full support
+and satisfies the interval estimates of Section~\ref{sec:arithmetic}.
+In particular \(gq/b\le r\le1-2g\).
+
+For labels of different coarse types use \(i=0\) as separator
+in \eqref{eq:separate}, since the three outputs lie in disjoint
+coarse classes. For \(Y_i,Y_j\) with \(i\ne j\) use \(Y_i\)
+as separator. By \eqref{eq:sparse3}, the relevant intersection
+within \(Y\) has mass at most
+\[
+             v\big(W_i\cap (S\cup D_q\cup\{i,j\})\big)<x
+\]
+for all sufficiently large \(q\), by the uniform interval gap
+and \eqref{eq:mass3}. The full mass is strictly below \(g\).
+The symbol intersection bound follows from \eqref{eq:codes3},
+as the extra indices lie in \(S\). Thus
+Lemma~\ref{lem:obstruction} applies with just the vertex
+palette as \(\mathcal A\).
+
+If the ratio in \(\C\) exceeds \(g\) by a fixed positive amount,
+the same reasoning gives \(Cv=\delta\mathbf1+v_B z\) for
+some \(\delta>x\) and \(z\ge0\) of sum strictly below \(\beta\).
+Indeed one may take the limiting minimum codegree ratio divided
+by \(r\) for \(\delta\). Average over all pairs of each test
+type, and over the vertices \(w\) at \(B\), passing to limits.
+Equal symbols forbid the corresponding completions at \(B\).
+Counting a repeated draw as equal changes a diagonal proportion
+by \(o(1)\) since all classes have positive limiting mass.
+Thus a unit gives \(z_i\ge L\), and a radical pair gives
+\(z_i\ge D_i,\ z_j\ge D_j\) and
+\[
+ v(R_{ij})\ \ge\ \delta+v_B D_{ij}
+    \ \ge\ \delta+v_B\big(L-\sqrt{(z_i-L)(z_j-L)}\big)
+\]
+by \eqref{eq:pair3}. A linear test gives \(v(R_{ij})\ge\delta\).
+By \eqref{eq:mixed3} these are the arithmetic constraints with
+disjoint positive auxiliary terms as the paid errors. Their
+cost together with the variable coordinates is at most the sum
+of \(z\), a contradiction.
+
+
+\section{Recovering a labeled factor}\label{sec:recovery}
+
+We prove that the product in Section~\ref{sec:obstruction}
+lies outside \(\C\). The main step is to show that inside
+one ordinary factor the labels on all rows agree across
+the other factors. The test windows create triples with three
+different indices. We first show why the new variations they
+allow can affect only a small part of the circular order.
+
+\subsection{Columns and coarse labels}
+
+Let \(H\) be a row graph of order \(n\) at ratio at least
+\(g-\eta\). Write \(T\) for the transverse product. In a labeling
+of \(H\times T\), each tuple of \(T\) gives a column, namely
+the string of vertex labels on \(H\) at that tuple. Write
+\([p,s,h]\) when the three columns obey \(M\) in every placement
+on every edge of \(H\). Each transverse edge gives this relation.
+
+If all transverse factors have minimum codegrees much greater
+than \((q+2)^n\), delete at most \((q+2)^n\) entries from each
+coordinate so that any remaining column type can be realized
+compatibly with any prescribed original tuple. Indeed, whenever
+a type can be eliminated by deleting at most one entry per
+coordinate, do so. Each step loses a type. We count the underlying
+coordinates of \(A_0\) individually. Completion boxes in it
+have a prescribed common phase and retain nonempty sides.
+Thus any two surviving types, even equal ones, have a surviving
+completion. This also works when one prescribed original tuple
+is paired with a compatible surviving representative.
+Let \(\D\) be the surviving types.
+
+Assume first that two rows differ in their coarse labels
+at some original transverse tuple. We give the coarse argument
+of~\cite[Sections 14.1--14.2]{High} to check its applicability
+to the changed palette. Call a label frequent if it occurs on at least two rows of
+the column, and call \(Y\) frequent if
+some \(Y_i\) is frequent. Take the minimum codegree of \(H\)
+larger than \(4(q+2)\).
+
+Some surviving column has frequent 0. Otherwise all frequent
+\(Y\)-indices across all surviving columns are pairwise comparable,
+since two incomparable ones can be placed on different rows
+and would force frequent 0 in a completion. There is a frequent
+index, since two copies of 1 force \(Y\) if necessary. Two
+copies of a maximal frequent index then force a strictly
+larger frequent index. Pair a column having frequent 0 with
+the original tuple exhibiting the variation. On coarse labels
+0 interchanges 0 and 1 as inputs and fixes \(Y\), so the
+completion has two frequent coarse labels. Here for each input
+we can choose a distinct row of label 0. Frequent \(0,1\)
+give all three types in a self-completion, and \(0,Y\)
+give \(1,Y\). If no column has all three frequent, the columns
+with frequent \(1,Y\) are a nonempty collection closed under
+completions, by \(11,1Y\). The same maximal index contradiction
+applies to them because frequent 0 is absent.
+
+Fix a surviving column \(p\) with all three frequent.
+Write \(Y=2\) on the coarse alphabet modulo three. For any
+other surviving column \(s\), two distinct arrows \((a,b),(c,d)\)
+in the relation \(\{(p(u),s(u)):u\in V(H)\}\) must have
+\(M_0[a,d]\cap M_0[b,c]\ne\varnothing\) by swapping the two
+rows, where \(M_0\) gives \(1-a-b\) on inputs \(a,b\) and
+also allows 2 on \(2,2\). The full-first-projection relations
+are exactly translations. One can check this by taking
+one arrow out of each of \(0,1,2\): the only output lists
+passing the three comparisons are \(012,120,201\), and
+they differ everywhere.
+If \(s=p+v\) and \([p,s,h]\) with \(h=p+w\), a nonzero
+\(v\) forces the sum of \(p\) on every edge to be \(1-v-w\).
+Indeed at least one order of the first two rows avoids input
+\(2,2\). For \([p,p,h']\), with \(h'\) also a translate, the
+sum for this placement would likewise be constant, hence 1
+by testing two zeros. A pair of the same fine \(Y\)-index in
+\(p\) would now have to output 0, contrary to its pure window.
+Consequently all surviving columns agree on the coarse labels.
+
+\subsection{Periodic sequences of columns}
+
+Choose a periodic sequence \(p_t\) with
+\([p_t,p_t,p_{t+1}]\) in \(\D\), possible by finiteness.
+On any row edge entirely in \(Y\), indices on distinct rows
+at any two times are equal or comparable, by completing the
+two columns in \(\D\). Collapse \(S\) to one point \(*\)
+in the cyclic order. For comparisons we may now use forward
+distance at most \(\lceil(x+7\lambda)q\rceil\) on the shortened
+circle. Three such steps still total less than its length.
+Every old comparison whose ends remain distinct has the same
+direction after collapse. For triples in \(Y\), the collapsed rule permits
+only
+\[
+          a,a,b\quad(a\prec b),\qquad *,*,* .
+\]
+Here \(\prec\) is the new forward comparison. This follows
+from the placement of \(D_q\) after \(S\).
+
+We claim that in each \(p_t\), among rows whose collapsed label
+varies during the period, at most \(q\) have an index outside
+\(S\). Consider first one row edge in \(Y\), sorting its three
+current collapsed labels as \(a\preceq b\preceq c\).
+At the next time the two old labels on the other rows
+determine each new label up to the freedom for equal inputs.
+An unequal pair gives the smaller one. Hence \(a\prec b\prec c\)
+gives \((b,a,a)\) in the same row order, and \(a\prec b=c\)
+gives \((d,a,a)\) with \(d\succeq b\) and \(d\succ a\),
+using comparability and absence of directed triangles.
+A state \(a=b\prec c\) retains both lower positions, with
+a third strictly higher unless all three become \(*\).
+A run of all-equal states avoiding \(*,*,*\) strictly increases
+through pairwise comparable labels, so it has bounded length.
+By periodicity, on an edge never visiting \(*,*,*\) the two
+lower positions are permanently fixed and the third is strictly
+higher.
+
+On an edge visiting \(*,*,*\), every label throughout the
+period is \(*\) or a successor of \(*\). Indeed, start at
+that visit. Each new label is comparable to \(*\) by comparison
+with a different row at the visit. The update rules and the
+absence of directed triangles preserve the claimed order.
+If two varying rows have the same ordinary index \(i\notin S\)
+at some time, every neighbor of this pair is a \(Y\)-row by
+the next column. Each resulting edge must visit \(*,*,*\),
+since otherwise the equal positions would be fixed. The
+neighbors at the next time all have indices strictly after
+\(i\) in the successor interval of \(*\), by \(W_i\).
+They too are varying rows since they visit \(*\).
+Two of them have the same index. Iterating would give a
+strictly increasing sequence in that one interval. This
+proves the claim.
+
+\subsection{Uniform distribution and exact agreement}
+
+We establish the following conclusion for sufficiently large
+fixed \(q\) in our sequence, sufficiently small \(\eta>0\)
+depending on \(q\), and sufficiently large \(n\). All surviving
+columns coincide on every row, and the law of the common
+column satisfies the strict symbol intersection bounds with
+right side \(g-\eta\).
+
+First, each of \(0,1,Y\) has mass at least \(g-\eta\) by
+the coarse agreement, using \(01,00,11\). Normalize the
+indices on the \(Y\)-rows to a probability law \(v_t\) in
+each \(p_t\), and let \(r\) be the common \(Y\)-proportion.
+For any interval \(W_i\) of \(b\) consecutive indices,
+choose the last index \(j\) at or before \(i\) in cyclic
+order which occurs at least twice in some periodic column.
+Use this column twice and complete to the next one.
+The pair of index \(j\) has at least \((g-\eta)n\) neighbors,
+all in \(W_j\) in the next column. Except for at most \(q\)
+rows, their indices are in \(W_i\), since no intervening index
+occurs twice. In passing to any \(p_t\), rows that move
+outside \(S\) at either end cost at most \(2q\) more by
+the claim. Consequently, extending \(W_i\) on both sides by
+\(|S|\), we have
+\begin{equation}\label{eq:wide3}
+       v_t(W_i^{+})\ \ge\ \frac{g-\eta-3q/n}{r},
+       \qquad r\le1-2g+2\eta .
+\end{equation}
+Along \(q\to\infty,\ \eta\to0,\ q/n\to0\) this gives the
+uniform convergence on intervals proved in
+Section~\ref{sec:arithmetic}, for any choices of \(t\).
+
+Suppose two rows change from the same \(Y_i\) to the same
+\(Y_j\), \(i\ne j\), in a step \(p_t,p_{t+1}\).
+On each neighbor the new index belongs to \(W_i\), and the
+old one belongs to the left side of \eqref{eq:sparse3}, by
+interchanging placements in \([p_t,p_t,p_{t+1}]\).
+Apart from \(2q\) rows, a changing index must be inside \(S\)
+at both times. Thus the new indices of these neighbors are in
+\[
+                W_i\cap (S\cup D_q\cup\{i,j\})
+\]
+apart from those exceptions. Their proportion within \(Y\)
+is bounded away from \(x\) on the low side by the uniform gap
+for \(D_*\) and \eqref{eq:wide3}, whereas at least
+\(((g-\eta)n-2q)/(rn)\) is required. This is impossible for
+large \(q\), small enough \(\eta\) and large enough \(n\).
+Otherwise we could choose a contradicting sequence in the
+limits just used. Hence a periodic column \(p\) and its
+successor agree off at most \(q^2\) rows.
+
+Now fix such a \(q\) and argue by contradiction along
+\(\eta\to0,\ n\to\infty\). The relation \([p,p,p]\)
+holds on the complement of those \(q^2\) rows.
+Every subsequential limit of the law of \(p\) therefore has
+the full support and all the strict gaps proved for the
+vertex palette. In particular for all \(i\) and all \(j,l\)
+with \((j,l)\ne(i,i)\), the limiting mass in the full graph
+of the labels in
+\begin{equation}\label{eq:compare3}
+                M[Y_i,Y_i]\cap M[Y_j,Y_l]
+\end{equation}
+is strictly below \(g\). For \(j=l\ne i\) use the two-window
+bound after \eqref{eq:mass3} at \(\delta=x\).
+For \(j\ne l\) use \eqref{eq:sparse3} and the interval gap.
+
+For any surviving column \(s\) take a completion \([p,s,h]\).
+If two rows have the same profile \((Y_i,Y_j,Y_l)\) in
+these three columns, each neighbor in \(p\) lies in
+\(M[Y_j,Y_l]\). For two such rows outside the exceptional
+\(q^2\) rows the neighbor in \(p\) also lies in \(M[Y_i,Y_i]\)
+except on those exceptional rows. Thus \eqref{eq:compare3}
+forces agreement on all but at most \(q^2+q^3\) rows,
+uniformly in \(s,h\). The same comparison treats an individual
+exception. If \(p(u)=Y_i\) and \(s(u)=Y_j\ne Y_i\), take a
+different row \(v\) of common label \(Y_i\) in \(p,s,h\).
+Use \(p(u),s(v)\) with output in \(h\) and \(s(u),h(v)\)
+with output in \(p\). Apart from the boundedly many
+disagreements, all neighbors are in \eqref{eq:compare3} with
+\(l=i\), a contradiction. This proves exact agreement.
+The symbol intersection bounds follow from the limit gaps
+as well.
+
+For each row pair \(u,w\) requiring a symbol, consider all
+compatible pairs of surviving transverse tuples at those rows.
+For any such pair every row neighbor can be used, by completing
+the transverse pair in the retained product. Its label is
+therefore in \(L_c\) for the symbol \(c\) on this product pair.
+Two different symbols would contradict the intersection bound.
+The common symbol can thus be assigned to the row pair.
+Every row edge lifts using a transverse edge, so all symbol
+inequalities and all vertex rules hold on \(H\). This argument used the full neighborhood of a fixed
+pair in \(H\) for every representative in the other coordinates.
+It never required those coordinates to contain the clique
+tested in the finite-family construction. We have proved
+\(H\in\C\).
+
+\subsection{Excluding the full product}
+
+\begin{proof}[Proof of Proposition~\ref{prop:small}]
+Take the ordinary factors of Section~\ref{sec:obstruction},
+using tolerance at most \(\eta/2\), and include \(A_0\).
+First fix the row order \(n\) large enough for the preceding
+argument and for sampling with any bounded obstruction and
+two additional vertices prescribed. Then choose \(m_0\) large
+enough for the column deletions on \(n\) rows. Finally take
+the ordinary order \(m\) sufficiently large also for column
+deletions with all of \(A_0\) as rows.
+
+Suppose the product is in \(\C\). If its coarse labels vary
+with the aligned entry fixed, change one ordinary entry at a
+time to find two tuples witnessing variation in just one factor.
+Sample \(H\) of order \(n\) in that factor at ratio at least
+\(g-\eta\), including its bounded obstruction and those two
+entries. The preceding conclusion \(H\in\C\) is impossible.
+
+Otherwise the coarse label depends only on the aligned row.
+Take \(A_0\) as rows. Its coarse labeling satisfies the
+three-phase projection of~\cite[Lemma 13.1]{High}. Indeed
+a transverse edge gives the relation of this column with
+itself three times, and for each two different coarse labels
+\(a,b\) two of \(M_0[a,a], M_0[a,b], M_0[b,b]\) are disjoint.
+The lemma gives a single coarse label on each phase outside
+exceptional sets which can be avoided in every box with side
+sizes linear in \(m_0\). More precisely the coordinates are
+grouped in at most three blocks, with \(O(\sqrt{m_0})\)
+deletions per coordinate in each block allowed to depend
+on earlier blocks. The induced labels obey the coarse rule on
+each phase triple \(i,i,i+1\). The outputs from equal coarse
+inputs are \(0\mapsto1,\ 1\mapsto Y,\ Y\mapsto\{0,Y\}\).
+Here the coarse rule alone could cycle through \(0,1,Y\).
+
+We rule out the output 0 from \(Y,Y\) when a phase has
+coarse label \(Y\). In that phase choose \(q+1\) pairwise
+compatible tuples of the full product off the exceptional
+sets. This is possible since every phase in a phased factor
+has size at least its minimum codegree, by completing equal
+phases in succession. Two of the tuples have the same fine
+index. Complete them outside the exceptions in the next phase.
+Their pure rule forces \(Y\) there. It follows that every
+phase has label \(Y\) outside the exceptions.
+
+On this remaining set delete at most \(q\) further entries
+per coordinate as in the column deletion argument, now for
+the fine index of a tuple. Every surviving index can be
+used compatibly with any prescribed tuple. Each compatible
+pair has a completion still in the set, since the sides of
+the completion box have lost only a bounded number of entries
+in addition to the exceptional sets. All surviving indices
+are pairwise comparable and two copies of the maximal one
+force a strictly larger one. This final contradiction proves
+the required exclusion and hence the proposition.
+\end{proof}
+
+
+\section{The rest of the three-uniform spectrum}\label{sec:all3}
+
+The transformations in~\cite[Theorem 15.1]{High} are stated
+for rational inputs with prescribed tests. For clarity we give
+the extension needed here. It uses the product part of that
+proof, replacing its rational tests by
+Lemma~\ref{lem:obstruction}.
+
+\begin{proposition}\label{prop:extend}
+Let \(a\in\{3,4,5\}\), \(0<y<1/(a-1)\), and
+\(g=(1+y)/a\). If \(y\) has an ordinary realization for \(a=3\),
+or a realization with alignment for \(a=4,5\), then \(g\)
+has the corresponding realization.
+\end{proposition}
+\begin{proof}
+For \(a=4,5\) prescribe \(\theta\) for the conclusion, and
+choose \(1/5<\theta'<\theta_0<\theta\) with \(\theta'<g\).
+Use an input \(F\) with alignment at \(\theta'\). For \(a=3\)
+omit these phase parameters and take the ordinary input.
+Use the palette \(B_a\) on \(\mathbb Z/a\mathbb Z\)
+from~\cite[Section 15]{High}. It allows \(iii,\ i,i,i+1\)
+and all distinct triples for \(a=3,4\). At \(a=5\) use just
+\(i,i+1,i+3\) among the distinct triples. Forbid a homomorphism
+of \(F\) into any one label. This last condition excludes
+finitely many labeled subgraphs, the possible homomorphic
+images, and the whole class is closed under pullback.
+Use equal parts with the input examples inside. Every
+monochromatic pair sees the next class and the internal
+neighbors, and every mixed pair sees at least two classes up
+to the entries of the pair. This gives the lower bound.
+
+If the limiting minimum codegree ratio is \(g'\ge g\) and the
+label proportions tend to \(u_i\), each positive \(u_i\) gives
+\[
+                       u_{i+1}+y u_i\ge g'
+\]
+by the definition of \(\gamma(F)\). Since \(g>y\), all classes
+are positive. Summing gives \(g'=g\), with equality in each
+inequality. The differences \(u_i-1/a\) have multiplier \(-y\)
+around the circle, so all vanish. For two distinct labels
+\(b,c\) some \(i\) has \(|M[i,b]\cap M[i,c]|\le1\), by
+the palette check in~\cite[Section 15]{High}. Thus
+\eqref{eq:separate} holds since \(g>1/a\). Take
+\(\mathcal A=\C\) in Lemma~\ref{lem:obstruction}. We have
+obtained ordinary factors of arbitrarily large fixed order
+at ratio at least \(g-\eta\) containing a prescribed subgraph
+of bounded order outside \(\C\), as required in
+Section~\ref{sec:obstruction}.
+
+We spell out the use of the product argument so that the
+dependence on the input and the independent order bounds
+are explicit. Choose \(d<g\) sufficiently close to \(g\),
+above \(1/a,y\) and also above \(\theta'\) when present.
+The balance estimate just proved holds with arbitrarily
+small error for sufficiently large subgraphs in \(\C\)
+of order at most \(n\) with minimum codegree at least \(dn\),
+also forcing their order to be close to \(n\). This follows
+from the same inequalities with \(\sum u_i\le1\).
+Choose the constants in~\cite[Section 15.2]{High} with
+this \(d\) and then take \(\eta\) smaller than half the
+sampling slack there.
+
+For the ordinary product apply the exclusion argument
+of~\cite[Section 18]{High}. Its initial choice is a product
+with as few factors as possible among counterexamples of
+large minimum factor order. One factor is excluded by its
+prescribed subgraph. In any chosen factor sample rows with
+that subgraph retained. Their order \(n\) can tend to infinity
+so slowly that \(a^n\) is negligible compared with all factor
+orders and that the phase projection in
+\cite[Proposition 16.2]{High} applies to every phased row
+subgraph of order at most \(n\) for \(a=4,5\). These are
+exactly the two uses of the ordinary factor preparation.
+The support classification of~\cite[Lemma 17.1]{High} and
+the common return time of~\cite[Lemma 12.2]{High} concern
+only the palette and the lower bound \(d>1/a\).
+In the nonconstant case Sections 18.2--18.4 of that proof
+recover a coloring on all sampled rows, contradicting the
+prescribed subgraph. The homomorphism of \(F\) needed there
+exists in each retained transverse factor since its ratio
+is at least \(d>y\). In the nearly constant case Section 18.5
+projects to a shorter product, using the same inequality on
+the remaining rows. The phased possibility in Section 18.1
+uses Proposition 16.2 with \(d>\theta'\). These steps use
+no test at \(y\) or \(g\).
+
+Finally for \(a=4,5\) use \cite[Proposition 16.2]{High}
+with \(A_0\) at \(\theta_0>\theta'\) to remove the aligned
+factor from a putative coloring. This proposition uses the
+input homomorphisms on large ordinary factors at ratio
+\(d>y\) and on aligned products at ratio at least \(\theta'\),
+both supplied here. The ordinary orders are taken large
+after \(A_0\) is fixed. We obtain the required product
+exclusion, giving the result by Section~\ref{sec:obstruction}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For \(k=3\) all rational values are covered by
+\cite[Theorem 1.1]{High}. For irrational algebraic targets
+it suffices, by Lemma~\ref{lem:join}, to consider \((0,1/2)\).
+Between consecutive reciprocals \(1/a<g<1/(a-1)\) for
+\(a=3,4,5\), pass to \(y=ag-1\). This inverse preserves
+algebraicity and irrationality and gives \(0<y<g\). While
+the same \(a\) is used, the distance to \(1/(a-1)\) is
+multiplied by \(a\) at every step. Thus after finitely many
+steps the target lies below \(1/5\). Apply
+Proposition~\ref{prop:small} and reverse the steps by
+Proposition~\ref{prop:extend}. The steps with \(a=4,5\)
+use only inputs below \(1/3\) and keep alignment, and the
+steps with \(a=3\) require only ordinary realization.
+Together with Section~\ref{sec:higher}, this proves the theorem.
+\end{proof}
+
+For example, an irrational value in the four-color interval
+is \(g=\sqrt{2}/5\). Its inverse \(4\sqrt{2}/5-1\) lies
+strictly between 0 and \(1/5\). A single use of the
+construction of Proposition~\ref{prop:small} gives the input
+graph, with the phase property needed for the four-color
+step. Inside each of four equal classes the input gives rate
+\(4\sqrt{2}/5-1\). Adding all neighbors from the next class
+contributes the other \(1/4\) in the full graph, giving
+\(g\) on the limiting minimum.
 
 \section*{Acknowledgment}
 I asked for an open problem with a documented history of
@@ -891,7 +1801,7 @@ Z. Nie, Prescribed algebraic numbers as degree Turán densities,
 
 \bibitem{High}
 Z. Nie, Rational codegree Turán densities of single hypergraphs,
-\href{https://github.com/GhoulRabbit/rational-single-codegree-turan/tree/v1.0}{preprint, version 1.0}, 2026.
+\href{https://github.com/GhoulRabbit/rational-single-codegree-turan/tree/v2.1}{preprint, version 2.1}, 2026.
 
 \bibitem{Four}
 Z. Nie, Single codegree Turán densities of 4-graphs,
